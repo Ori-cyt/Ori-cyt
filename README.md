@@ -16,7 +16,7 @@
 2. 双击运行 —— 首次启动要 3～8 秒，是正常的
 3. 点左下「音乐文件夹」→ 选择你放歌的目录 → 自动扫描出曲库
 
-更详细的界面说明见 [docs/使用说明.txt](docs/使用说明.txt)。
+完整的图文步骤、快捷键、常见问题都在 **[docs/使用教程.md](docs/使用教程.md)**；软件内附的简版说明是 [docs/使用说明.txt](docs/使用说明.txt)。
 
 > Windows 10/11 自带 WebView2 运行时，一般无需额外安装。若提示缺少，装一次 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) 即可。
 
@@ -80,32 +80,43 @@ python -m PyInstaller MusicVault.spec --noconfirm
 ## 目录结构
 
 ```
-music-vault/
-├─ app/
-│  ├─ main.py            1,175 行  扫描、标签读取、封面提取、歌词、HTTP 路由、WebView 窗口
-│  └─ web/
-│     ├─ index.html        306 行  界面骨架
-│     ├─ style.css       1,611 行  深蓝配色全套样式
-│     └─ app.js          1,780 行  播放控制、歌词滚动、队列、主题切换
-├─ MusicVault.spec                 PyInstaller 打包配置
-├─ app.ico                         应用图标
-├─ gen_icon.py                     图标生成脚本
-└─ release/MusicVault.exe          发布版
+.
+├─ music-vault/                    播放器（主体）
+│  ├─ app/
+│  │  ├─ main.py          1,175 行  扫描、标签读取、封面提取、歌词、HTTP 路由、WebView 窗口
+│  │  └─ web/
+│  │     ├─ index.html      306 行  界面骨架
+│  │     ├─ style.css     1,611 行  深蓝配色全套样式
+│  │     └─ app.js        1,780 行  播放控制、歌词滚动、队列、主题切换
+│  ├─ MusicVault.spec               PyInstaller 打包配置
+│  ├─ app.ico / gen_icon.py         图标与它的生成脚本
+│  └─ release/MusicVault.exe        发布版
+├─ music-getter/                  提取器（独立程序，不被打包进播放器）
+│  └─ music_getter.py       958 行  补封面歌词 / 下载
+├─ docs/
+│  ├─ 使用教程.md                   完整教程：下载、界面、快捷键、FAQ
+│  └─ 使用说明.txt                  软件内附的简版说明
+├─ README.md
+└─ LICENSE
 ```
 
 技术骨架其实很朴素：Python 标准库 `http.server` 在本机起一个 HTTP 服务，WebView2 加载前端页面，前后端之间走本地 HTTP + JSON。没有框架、没有数据库、没有外部依赖，PyInstaller 打成单文件。
 
 ---
 
-## music-getter（音乐提取器，附带的另一个工具）
+## music-getter（音乐提取器，仓库里的另一个独立程序）
 
-`music-getter/music_getter.py` 是另一个独立的小脚本 —— 给已有的 mp3 **补封面和歌词**（写进 ID3 标签），或从千千音乐下载整首。播放器和它没有代码依赖，可以分别使用。
+`music-getter/music_getter.py` 是一个**独立**的命令行脚本，和播放器没有调用关系：给已有的 mp3 **补封面和歌词**（写进 ID3 标签），或从千千音乐下载整首。
+
+> **重要**：播放器不会调用它，也不会因为它而联网。播放器里搜歌只搜你本地已有的文件；提取器是另外单独运行的。两者只在"磁盘上的 mp3 文件"这一点上衔接 —— 提取器先跑，把封面歌词写进文件；播放器后开，扫同一批文件就读到了。
 
 ```bash
 pip install mutagen requests
 python music-getter/music_getter.py --fill "D:\music"            # 给整个曲库补封面歌词
 python music-getter/music_getter.py --fill "D:\music" --dry-run  # 先看匹配结果，不动文件
 ```
+
+注意仓库里只有 `.py` 源码，**没有打包好的 exe**，需要用 Python 运行。完整用法（三种模式、参数表、匹配算法、实测结果）见 [docs/使用教程.md](docs/使用教程.md#三提取器给歌补封面和歌词)。
 
 **使用前请务必了解**：这个脚本会访问第三方音乐站点抓取元数据，部分功能涉及下载音频。请仅用于**自己已合法拥有的音乐文件**补充信息，下载行为请遵守目标站点的服务条款和当地著作权法。作者不对使用者的使用方式承担责任。详见脚本文件头部的说明。
 
