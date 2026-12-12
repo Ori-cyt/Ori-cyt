@@ -8,6 +8,20 @@
 
 ---
 
+## 界面
+
+主界面：左边曲库导航，中间歌曲列表，底部播放条。
+
+![乐库主界面](docs/screenshots/main-dark.png)
+
+点播放条右侧的歌词按钮，滑出「正在播放」页 —— 封面当背景，歌词逐句高亮滚动。
+
+![正在播放与滚动歌词](docs/screenshots/now-playing.png)
+
+> 截图里的曲目、封面、歌词都是演示数据，不是真实作品。另有浅色主题、迷你模式、播放队列面板，可自己切换看。
+
+---
+
 ## 直接就能用（推荐）
 
 不想折腾环境的话，下载打好包的单个 exe 就行，不用装 Python：
@@ -96,7 +110,8 @@ python -m PyInstaller MusicVault.spec --noconfirm
 │  └─ 一键补封面歌词.bat             不敲命令行，双击就补
 ├─ docs/
 │  ├─ 使用教程.md                   完整教程：下载、装 Python、界面、快捷键、FAQ
-│  └─ 使用说明.txt                  软件内附的简版说明
+│  ├─ 使用说明.txt                  软件内附的简版说明
+│  └─ screenshots/                  界面截图（演示数据）
 ├─ README.md
 ├─ .gitattributes
 └─ LICENSE
