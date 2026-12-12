@@ -92,11 +92,13 @@ python -m PyInstaller MusicVault.spec --noconfirm
 │  ├─ app.ico / gen_icon.py         图标与它的生成脚本
 │  └─ release/MusicVault.exe        发布版
 ├─ music-getter/                  提取器（独立程序，不被打包进播放器）
-│  └─ music_getter.py       958 行  补封面歌词 / 下载
+│  ├─ music_getter.py       958 行  补封面歌词 / 下载
+│  └─ 一键补封面歌词.bat             不敲命令行，双击就补
 ├─ docs/
-│  ├─ 使用教程.md                   完整教程：下载、界面、快捷键、FAQ
+│  ├─ 使用教程.md                   完整教程：下载、装 Python、界面、快捷键、FAQ
 │  └─ 使用说明.txt                  软件内附的简版说明
 ├─ README.md
+├─ .gitattributes
 └─ LICENSE
 ```
 
@@ -116,7 +118,9 @@ python music-getter/music_getter.py --fill "D:\music"            # 给整个曲�
 python music-getter/music_getter.py --fill "D:\music" --dry-run  # 先看匹配结果，不动文件
 ```
 
-注意仓库里只有 `.py` 源码，**没有打包好的 exe**，需要用 Python 运行。完整用法（三种模式、参数表、匹配算法、实测结果）见 [docs/使用教程.md](docs/使用教程.md#三提取器给歌补封面和歌词)。
+嫌命令行麻烦的话，把 `music-getter/` 整个文件夹下载下来，**双击 `一键补封面歌词.bat`** —— 它会自己装依赖、自动补你在播放器里设的那个目录，跑完窗口会停住等你按键，不会一闪就没。把某个文件夹拖到 .bat 图标上，就是补那个目录。
+
+仓库只提供源码，**没有打包 exe**：这个脚本的功能只是给已有文件写标签，打包成单文件 exe 反而体积翻十倍、还容易被杀毒误报，装一次 Python 更省事。安装步骤（含最常见的 PATH 坑）见 [docs/使用教程.md](docs/使用教程.md#三提取器给歌补封面和歌词)。
 
 **使用前请务必了解**：这个脚本会访问第三方音乐站点抓取元数据，部分功能涉及下载音频。请仅用于**自己已合法拥有的音乐文件**补充信息，下载行为请遵守目标站点的服务条款和当地著作权法。作者不对使用者的使用方式承担责任。详见脚本文件头部的说明。
 
